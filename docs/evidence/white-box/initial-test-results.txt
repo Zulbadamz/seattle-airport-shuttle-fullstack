@@ -1,0 +1,101 @@
+
+> 2seattleairportshuttles@1.0.0 test
+> jest --runInBand tests/server.test.js
+
+  console.error
+    ◇ injected env (0) from .env
+
+       9 | // 6 passenger suv: price_1RZRf1EygEOJAlLz3RG9WHPj
+      10 | // 15 passenger sprinter: price_1RZRpcEygEOJAlLzqIVnG9Ia
+    > 11 | require('dotenv').config();
+         |                   ^
+      12 | const express = require('express');
+      13 | var cors = require('cors');
+      14 | const stripe = require('stripe')(process.env.STRIPE_SECRET_KEY);
+
+      at W (node_modules/dotenv/dist/index.cjs:6:151)
+      at Object.M [as configDotenv] (node_modules/dotenv/dist/index.cjs:6:1119)
+      at Object.Y [as config] (node_modules/dotenv/dist/index.cjs:6:1226)
+      at Object.config (server.js:11:19)
+      at Object.require (tests/server.test.js:15:13)
+
+  console.log
+    { items: [ { id: 'price_test_1', quantity: 1 } ] }
+
+      at log (server.js:50:12)
+
+  console.log
+    {
+      items: [
+        { id: 'price_test_1', quantity: 2 },
+        { id: 'price_test_2', quantity: 3 },
+        { id: 'price_test_3', quantity: 1 }
+      ]
+    }
+
+      at log (server.js:50:12)
+
+  console.log
+    { items: [] }
+
+      at log (server.js:50:12)
+
+  console.log
+    {}
+
+      at log (server.js:50:12)
+
+  console.log
+    { items: [ { id: 'price_test_1', quantity: 1 } ] }
+
+      at log (server.js:50:12)
+
+FAIL tests/server.test.js
+  Seattle Airport Shuttle White-Box Testing
+    ✓ WB-01: GET /success returns payment success message (13 ms)
+    ✓ WB-02: GET /cancel returns payment cancellation message (2 ms)
+    ✓ WB-03: Checkout processes one item correctly (9 ms)
+    ✓ WB-04: Checkout processes multiple items correctly (2 ms)
+    ✕ WB-05: Empty cart should be rejected (3 ms)
+    ✕ WB-06: Missing items should return a validation error (2 ms)
+    ✓ WB-07: Stripe failure returns a server error (1 ms)
+
+  ● Seattle Airport Shuttle White-Box Testing › WB-05: Empty cart should be rejected
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 400
+    Received: 200
+
+      103 |             });
+      104 |
+    > 105 |         expect(response.statusCode).toBe(400);
+          |                                     ^
+      106 |         expect(mockCreateSession).not.toHaveBeenCalled();
+      107 |     });
+      108 |
+
+      at Object.toBe (tests/server.test.js:105:37)
+
+  ● Seattle Airport Shuttle White-Box Testing › WB-06: Missing items should return a validation error
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 400
+    Received: 500
+
+      113 |             .send({});
+      114 |
+    > 115 |         expect(response.statusCode).toBe(400);
+          |                                     ^
+      116 |         expect(mockCreateSession).not.toHaveBeenCalled();
+      117 |     });
+      118 |
+
+      at Object.toBe (tests/server.test.js:115:37)
+
+Test Suites: 1 failed, 1 total
+Tests:       2 failed, 5 passed, 7 total
+Snapshots:   0 total
+Time:        0.243 s, estimated 1 s
+Ran all test suites matching tests/server.test.js.
