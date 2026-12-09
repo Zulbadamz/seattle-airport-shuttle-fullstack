@@ -49,6 +49,14 @@ app.post("/checkout", async (req, res) => {
    
    console.log(req.body);
 const items = req.body.items;
+
+// Validate checkout items before processing.
+if (!Array.isArray(items) || items.length === 0) {
+    return res.status(400).json({
+        error: "Cart must contain at least one item."
+    });
+}
+
 let lineItems = [];
 items.forEach((item)=> {
     lineItems.push(
@@ -96,4 +104,10 @@ res.send(JSON.stringify({
 
 
 
-app.listen(4000, () => console.log("Listening on port 4000!"));
+// Start the server only when running this file directly.
+if (require.main === module) {
+    app.listen(4000, () => console.log("Listening on port 4000!"));
+}
+
+// Export the application for automated testing.
+module.exports = app;

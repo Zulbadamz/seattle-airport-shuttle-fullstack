@@ -15,3 +15,6 @@ node_modules/
 # Unrelated coursework
 reactshuttlestore/src/AD312-useWindowSize/
 reactshuttlestore/Untitled-1.ipynb
+
+# Jest generated coverage
+/coverage/
